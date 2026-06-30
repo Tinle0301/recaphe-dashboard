@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RỀ CÀ PHÊ — Visual Brand Analysis</title>
+<meta name="description" content="Art-director's visual brand analysis of RỀ CÀ PHÊ vs MARU, Mandarin, Play & Kumquat — logo, color, type, photography, Instagram, store, packaging, positioning and scores.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14130f">
+<link rel="canonical" href="https://www.recaphe.com/visual-brand-analysis">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RỀ CÀ PHÊ — Visual Brand Analysis">
+<meta property="og:description" content="A Pentagram-style visual brand teardown vs MARU, Mandarin, Play & Kumquat.">
+<meta property="og:url" content="https://www.recaphe.com/visual-brand-analysis">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f3f1ec; --panel:#fff; --ink:#17150f; --ink2:#6a655c; --line:#e6e2d8;
+  --navy:#14130f; --brand:#9C6B3F; --brand2:#bb8350;
+  --re:#B06A3A; --maru:#2B2B2B; --mand:#C99A2E; --play:#5E8C6A; --kum:#E08A2B;
+  --g:#2f9e6b; --a:#dd9f29; --r:#d8593f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+.wrap{max-width:1300px;margin:0 auto;padding:0 24px}
+.serif{font-family:Georgia,serif}
+
+header{background:linear-gradient(115deg,#241f17,#14130f);color:#fff;padding:32px 0 24px}
+header .ey{font-size:11px;letter-spacing:3.5px;text-transform:uppercase;color:var(--brand2);font-weight:700}
+header h1{font-size:32px;font-weight:800;margin-top:6px;letter-spacing:.5px;font-family:Georgia,serif}
+header .sub{color:#c8c2b6;font-size:13.5px;margin-top:9px;max-width:880px}
+header .note{margin-top:11px;font-size:12px;color:#9c958a;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;display:inline-block}
+header .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+header .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:#e0dacb}
+header .sw{width:12px;height:12px;border-radius:3px}
+
+nav{position:sticky;top:0;z-index:60;background:rgba(20,19,15,.97);backdrop-filter:blur(8px);border-bottom:1px solid #2c281f}
+nav .inner{display:flex;gap:0;overflow-x:auto;max-width:1300px;margin:0 auto;padding:0 14px}
+nav button{flex:0 0 auto;background:none;border:none;color:#ada695;font-size:12px;font-weight:600;padding:11px 10px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button:hover{color:#fff}nav button.active{color:#fff;border-bottom-color:var(--brand2)}
+
+section{display:none;padding:26px 0 14px;animation:f .3s ease}
+section.active{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dnum{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brand);font-weight:700}
+h2.t{font-size:23px;margin:2px 0 3px;font-family:Georgia,serif}
+.sub2{color:var(--ink2);font-size:12.8px;margin-bottom:18px;max-width:900px}
+h3{font-size:14.5px;margin:22px 0 11px;color:var(--navy)}
+h3 .n{color:var(--ink2);font-weight:400;font-size:11.5px}
+
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card.pad{padding:17px}
+.shadow{box-shadow:0 1px 2px rgba(16,24,40,.05)}
+
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:28px;padding:3px 7px;border-radius:6px;font-weight:800;font-size:12px;color:#fff}
+.bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:4px}
+.adj{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:20px;background:#efe9df;color:#5c5346;margin:0 5px 6px 0}
+.adj.hi{background:var(--navy);color:#fff}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px}
+.tag.g{background:#e2f3ea;color:var(--g)}.tag.a{background:#faf0d8;color:#b5851f}.tag.r{background:#f7e1da;color:var(--r)}.tag.muted{background:#eceae4;color:#5c5346}
+.na{color:#9c958a;font-style:italic;font-size:11.5px}
+
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:12.5px;border:1px solid var(--line)}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px 9px;font-size:11px;font-weight:700}
+td{padding:7px 9px;border-top:1px solid var(--line);vertical-align:middle}
+tr:nth-child(even) td{background:#faf9f6}
+td.b{font-weight:600}
+.hm{text-align:center;color:#fff;font-weight:800;font-size:11.5px;border-radius:5px;padding:5px 0}
+
+/* visual frame mock */
+.frame{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.frame .bar2{height:9px;display:flex}.frame .bar2 i{flex:1}
+.frame .body{height:74px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:800;font-size:18px;letter-spacing:.5px}
+.frame .cap{font-size:10.5px;color:var(--ink2);padding:7px 9px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.frame .cap a{color:var(--brand);text-decoration:none;font-weight:700}
+
+.swrow{display:flex;gap:5px;margin-top:6px}.swatch{width:26px;height:26px;border-radius:5px;border:1px solid rgba(0,0,0,.08)}
+.cswitch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}
+.cbtn{padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:12px;cursor:pointer}
+.cbtn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.icard{border-left:4px solid var(--brand)}
+.icard .lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--brand)}
+.icard .v{font-size:12.5px;margin-top:2px}
+
+.mx{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plot{position:relative;width:100%;aspect-ratio:1/1;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,#fff;border:1px solid var(--line);border-radius:10px}
+.plot .axl{position:absolute;font-size:9px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.3px}
+.axl.l{left:5px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left}
+.axl.r{right:5px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:right}
+.axl.tp{top:5px;left:50%;transform:translateX(-50%)}.axl.bt{bottom:5px;left:50%;transform:translateX(-50%)}
+.dot{position:absolute;transform:translate(-50%,50%);text-align:center}
+.dot .pt{width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);margin:0 auto}
+.dot .nm{font-size:9px;font-weight:700;margin-top:1px;white-space:nowrap}
+.dot.me .pt{width:16px;height:16px}
+
+.rec{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:7px}
+.rec .rk{flex:0 0 24px;height:24px;border-radius:6px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px}
+.rec .bd{flex:1}.rec .t{font-weight:700;font-size:12.8px}.rec .w{font-size:11px;color:var(--ink2)}
+.rec .ref{font-size:10px;font-weight:700;color:var(--brand)}
+.lesson{border-left:4px solid var(--brand)}
+.foot{color:var(--ink2);font-size:11.5px;text-align:center;padding:28px 0 42px;line-height:1.7}
+@media(max-width:900px){.g5,.g4,.g3,.mx{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="ey">Visual Brand Analysis · Art Direction</div>
+  <h1>RỀ CÀ PHÊ</h1>
+  <div class="sub">A design-led teardown of visual identity, design language & customer experience vs. MARU, Mandarin Coffee Stand, Play & Kumquat. Logo · color · type · photography · Instagram · store · packaging · positioning · scores.</div>
+  <div class="note">📸 Live screenshots aren't embedded (image rights). Visual systems are shown via approximated palettes, CSS frame mockups & observations — with <b style="color:#fff">View live ↗</b> links to each source. Scores 1–10 are art-director judgments from public visuals; unverifiable items marked N/A.</div>
+  <div class="legend" id="legend"></div>
+</div></header>
+<nav><div class="inner" id="navbar"></div></nav>
+<div class="wrap">
+
+<section id="impression" class="active"><div class="dnum">01</div><h2 class="t">First Impression — the 5-second feel</h2><div class="sub2">What a visitor feels instantly landing on each brand's site/IG, plus four perception scores.</div>
+  <div class="grid g5" id="frames" style="margin-bottom:16px"></div>
+  <div class="grid g5" id="impCards"></div>
+</section>
+
+<section id="logo"><div class="dnum">02</div><h2 class="t">Logo & Wordmark</h2><div class="sub2">Scored across mark quality, spacing, scalability, recognition, timelessness & luxury.</div>
+  <div style="overflow-x:auto"><table id="logoTable"></table></div>
+  <div class="grid g5" id="logoNotes" style="margin-top:14px"></div>
+</section>
+
+<section id="color"><div class="dnum">03</div><h2 class="t">Color System</h2><div class="sub2">Approximated palettes + how each affects perception. Scored on contrast, consistency, recognition, luxury, minimalism.</div>
+  <div class="grid g5" id="colorCards" style="margin-bottom:16px"></div>
+  <div style="overflow-x:auto"><table id="colorTable"></table></div>
+</section>
+
+<section id="type"><div class="dnum">04</div><h2 class="t">Typography</h2><div class="sub2">Observed type voice per brand. Exact font names not always public — marked approx.</div>
+  <div style="overflow-x:auto"><table id="typeTable"></table></div>
+</section>
+
+<section id="photo"><div class="dnum">05</div><h2 class="t">Photography Style</h2><div class="sub2">The visual language of each brand's imagery.</div>
+  <div class="grid g5" id="photoLang" style="margin-bottom:16px"></div>
+  <div style="overflow-x:auto"><table id="photoTable"></table></div>
+</section>
+
+<section id="ig"><div class="dnum">06</div><h2 class="t">Instagram Feed</h2><div class="sub2">Grid rhythm, consistency & content balance. ⚠️ Follower/engagement metrics <span class="na">Not Available</span> (no analytics access).</div>
+  <div class="grid g5" id="igScore" style="margin-bottom:14px"></div>
+  <div style="overflow-x:auto"><table id="igTable"></table></div>
+</section>
+
+<section id="reels"><div class="dnum">07</div><h2 class="t">Reels / Video</h2><div class="sub2">Observed video craft. Many specifics vary week-to-week — qualitative read only.</div>
+  <div style="overflow-x:auto"><table id="reelsTable"></table></div>
+</section>
+
+<section id="highlights"><div class="dnum">08</div><h2 class="t">Story Highlights</h2><div class="sub2">Naming, covers, organization & gaps.</div>
+  <div style="overflow-x:auto"><table id="hlTable"></table></div>
+</section>
+
+<section id="websiteV"><div class="dnum">09</div><h2 class="t">Website — Visual Design Only</h2><div class="sub2">Pure design read (no SEO): hero, layout, whitespace, type, color, components, hierarchy, luxury.</div>
+  <div style="overflow-x:auto"><table id="webTable"></table></div>
+</section>
+
+<section id="store"><div class="dnum">10</div><h2 class="t">Store Design</h2><div class="sub2">From public store & Google photos: architecture, materials, counter, flow, instagrammability.</div>
+  <div style="overflow-x:auto"><table id="storeTable"></table></div>
+</section>
+
+<section id="pack"><div class="dnum">11</div><h2 class="t">Packaging</h2><div class="sub2">Bags, cups, labels, shelf presence. Items not publicly visible marked <span class="na">N/A</span>.</div>
+  <div style="overflow-x:auto"><table id="packTable"></table></div>
+</section>
+
+<section id="personality"><div class="dnum">12</div><h2 class="t">Brand Personality — adjectives only</h2><div class="sub2">No paragraphs. The design language in words.</div>
+  <div class="grid g5" id="persCards"></div>
+</section>
+
+<section id="dna"><div class="dnum">13</div><h2 class="t">Brand DNA</h2><div class="sub2">Mission · Vision · Values · Audience · Archetype · Voice · Promise · Positioning · USP. Each under 30 words; inferred items flagged.</div>
+  <div class="cswitch" id="dnaSwitch"></div>
+  <div class="grid g3" id="dnaCards"></div>
+</section>
+
+<section id="matrix"><div class="dnum">14</div><h2 class="t">Positioning Matrices</h2><div class="sub2">Six spectrums across three maps. RỀ's open corner: cultural · expressive · premium.</div>
+  <div class="mx">
+    <div><div class="card shadow"><div class="plot" id="mxA"></div></div><div style="text-align:center;font-size:11px;color:var(--ink2);margin-top:6px">Traditional ↔ Modern × Accessible ↔ Luxury</div></div>
+    <div><div class="card shadow"><div class="plot" id="mxB"></div></div><div style="text-align:center;font-size:11px;color:var(--ink2);margin-top:6px">Community ↔ Coffee-first × Minimal ↔ Expressive</div></div>
+    <div><div class="card shadow"><div class="plot" id="mxC"></div></div><div style="text-align:center;font-size:11px;color:var(--ink2);margin-top:6px">Local ↔ Global × Classic ↔ Experimental</div></div>
+  </div>
+</section>
+
+<section id="scores"><div class="dnum">15</div><h2 class="t">Score Dashboard — 18 categories</h2><div class="sub2">Green strong · amber mid · red weak. Overall = average of 17 visual dimensions.</div>
+  <div style="overflow-x:auto"><table id="scoreTable"></table></div>
+  <h3>Visual capability radar</h3>
+  <div class="card pad shadow"><canvas id="radar" height="115"></canvas></div>
+</section>
+
+<section id="lessons"><div class="dnum">16</div><h2 class="t">Biggest Lessons for RỀ</h2><div class="sub2">The ONE branding lesson from each competitor.</div>
+  <div class="grid g2" id="lessonCards"></div>
+</section>
+
+<section id="recs"><div class="dnum">17 · Strategy</div><h2 class="t">12 Brand-Equity Recommendations</h2>
+  <style>
+    .editor{background:#fbf6ef;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:13px 16px;margin-bottom:16px;font-size:12px}
+    .editor b{color:var(--navy)} .editor .row{margin-top:5px}
+    .rcard{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:11px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+    .rhead{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
+    .rhead:hover{background:#fbf9f5}
+    .rhead .rk{flex:0 0 30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+    .rhead .rt{flex:1;font-weight:800;font-size:14.5px;color:var(--navy)}
+    .rhead .arr{color:var(--ink2);transition:.2s} .rcard.open .arr{transform:rotate(90deg)}
+    .rmeta{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+    .rmeta .m{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;background:#efe9df;color:#5c5346}
+    .rmeta .m b{color:var(--navy)}
+    .rbody{display:none;padding:2px 16px 16px;border-top:1px solid var(--line)}
+    .rcard.open .rbody{display:block}
+    .fld{margin-top:11px} .fld .l{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--brand)}
+    .fld .v{font-size:12.7px;margin-top:2px;line-height:1.55} .fld ul{margin:3px 0 0 16px;font-size:12.5px;line-height:1.55}
+    .moatbox{background:#14130f;color:#fff;border-radius:8px;padding:10px 13px;margin-top:12px;font-size:12.3px}
+    .moatbox .l{color:var(--brand2);font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+  </style>
+  <div class="cswitch" id="recSwitch"></div>
+  <div id="recList"></div>
+</section>
+
+<div class="foot">RỀ CÀ PHÊ — Visual Brand Analysis · Art-director assessment from public visuals (website, Instagram, Google, press, menu). Scores are design judgments, not measured analytics. Unverifiable items marked Not Available. Palettes & frames are approximations, not reproductions.</div>
+</div>
+<script>
+const BRANDS=["RỀ CÀ PHÊ","MARU","Mandarin","Play","Kumquat"];
+const SHORT={"RỀ CÀ PHÊ":"RỀ","MARU":"MARU","Mandarin":"Mandarin","Play":"Play","Kumquat":"Kumquat"};
+const COLOR={"RỀ CÀ PHÊ":"#B06A3A","MARU":"#2B2B2B","Mandarin":"#C99A2E","Play":"#5E8C6A","Kumquat":"#E08A2B"};
+const LINKS={"RỀ CÀ PHÊ":"https://www.instagram.com/re__caphe/","MARU":"https://www.instagram.com/marucoffeela/","Mandarin":"https://www.google.com/search?q=Mandarin+Coffee+Stand+instagram","Play":"https://www.google.com/search?q=Play+Coffee+Orange+instagram","Kumquat":"https://www.kumquatcoffee.com/"};
+const PAL={"RỀ CÀ PHÊ":["#14130f","#9C6B3F","#F4EFE8","#cdbba3"],"MARU":["#2B2B2B","#d8d2c7","#f3f1ec","#9a9488"],"Mandarin":["#1f2a33","#C99A2E","#efe7d6","#7a8a7f"],"Play":["#2f3a2c","#5E8C6A","#ede7da","#c9b48a"],"Kumquat":["#26303a","#E08A2B","#f6e9d6","#7fa06a"]};
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function scolor(s){return `hsl(${(s-1)/9*125},60%,42%)`;}
+const navTabs=[["impression","01 Impression"],["logo","02 Logo"],["color","03 Color"],["type","04 Type"],["photo","05 Photography"],["ig","06 Instagram"],["reels","07 Reels"],["highlights","08 Highlights"],["websiteV","09 Website"],["store","10 Store"],["pack","11 Packaging"],["personality","12 Personality"],["dna","13 Brand DNA"],["matrix","14 Matrices"],["scores","15 Scores"],["lessons","16 Lessons"],["recs","17 Recommendations"]];
+const nb=document.getElementById('navbar');
+navTabs.forEach(([id,l],i)=>{const b=document.createElement('button');b.textContent=l;if(!i)b.classList.add('active');b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});lazy(id);};nb.appendChild(b);});
+document.getElementById('legend').innerHTML=BRANDS.map(b=>`<div class="lg"><span class="sw" style="background:${COLOR[b]}"></span>${b}</div>`).join('');
+
+function heat(elId,headers,rows){let h='<tr><th>'+headers[0]+'</th>'+BRANDS.map(b=>`<th style="text-align:center">${SHORT[b]}</th>`).join('')+'</tr>';
+ rows.forEach(r=>{h+=`<tr><td class="b">${r[0]}</td>`+r.slice(1).map(v=>v==='N/A'||v===''?'<td class="na" style="text-align:center">N/A</td>':`<td style="padding:4px 6px"><div class="hm" style="background:${scolor(v)}">${v}</div></td>`).join('')+'</tr>';});
+ document.getElementById(elId).innerHTML=h;}
+function descTable(elId,head,rows){document.getElementById(elId).innerHTML='<tr><th>'+head+'</th>'+BRANDS.map(b=>`<th>${SHORT[b]}</th>`).join('')+'</tr>'+rows.map(r=>`<tr><td class="b">${r[0]}</td>`+r.slice(1).map((c,j)=>`<td${j===0?' style="background:#fbf6ef"':''} ${c==='N/A'?'class="na"':''}>${c}</td>`).join('')+'</tr>').join('');}
+
+/* ===== 01 FIRST IMPRESSION ===== */
+const FEEL={"RỀ CÀ PHÊ":["Warm","Modern","Minimal","Cultural"],"MARU":["Minimal","Premium","Luxury","Calm"],"Mandarin":["Modern","Cultural","Curated","Artistic"],"Play":["Warm","Community","Playful","Craft"],"Kumquat":["Playful","Bright","Fun","Modern"]};
+const IMP={"RỀ CÀ PHÊ":[6,6,5,4],"MARU":[10,9,10,9],"Mandarin":[8,7,8,7],"Play":[6,7,7,7],"Kumquat":[6,8,8,7]};
+const IMPL=["Premium Feeling","Memorability","Visual Consistency","Brand Recognition"];
+document.getElementById('frames').innerHTML=BRANDS.map(b=>`<div class="frame shadow"><div class="bar2">${PAL[b].map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="body" style="background:${PAL[b][2]};color:${PAL[b][0]}">${SHORT[b]}</div><div class="cap"><span>approx. palette</span><a href="${LINKS[b]}" target="_blank" rel="noopener">View live ↗</a></div></div>`).join('');
+document.getElementById('impCards').innerHTML=BRANDS.map(b=>`<div class="card shadow" style="${b==='RỀ CÀ PHÊ'?'border:2px solid var(--brand)':''}"><div style="font-weight:800;color:${COLOR[b]};margin-bottom:6px">${b}</div><div>${FEEL[b].map(f=>`<span class="adj hi">${f}</span>`).join('')}</div><div style="margin-top:8px">${IMP[b].map((s,i)=>`<div style="font-size:11px;display:flex;justify-content:space-between;margin-top:5px"><span>${IMPL[i]}</span><b>${s}</b></div><div class="bar"><i style="width:${s*10}%;background:${COLOR[b]}"></i></div>`).join('')}</div></div>`).join('');
+
+/* ===== 02 LOGO ===== */
+heat('logoTable',["Logo metric"],[["Mark / Logo",6,10,8,7,8],["Wordmark",7,10,8,8,8],["Typography",6,9,8,7,8],["Icon / Symbol",4,8,7,5,8],["Spacing & balance",6,10,8,7,8],["Scalability",6,9,8,7,8],["Recognition",4,9,7,7,7],["Timelessness",6,10,8,6,7],["Luxury feeling",6,10,8,6,6]]);
+const LOGON={"RỀ CÀ PHÊ":"Strong name; no standalone symbol yet","MARU":"Benchmark restraint; instantly recognizable","Mandarin":"Refined, cultured, well-spaced","Play":"Friendly wordmark; weak icon","Kumquat":"Ownable fruit mark = memorable"};
+document.getElementById('logoNotes').innerHTML=BRANDS.map(b=>`<div class="card"><div style="font-weight:800;color:${COLOR[b]};font-size:12.5px">${SHORT[b]}</div><div style="font-size:11.5px;color:var(--ink2);margin-top:3px">${LOGON[b]}</div></div>`).join('');
+
+/* ===== 03 COLOR ===== */
+const COLORM={"RỀ CÀ PHÊ":["Cream + wood + deep green","Earthy, warm, calm — on-trend but not yet ownable"],"MARU":["Monochrome + warm greys","Restraint = luxury & timelessness"],"Mandarin":["Warm neutrals + gold","Cultured, refined, quietly premium"],"Play":["Earthy + sage + bright pops","Friendly, approachable, communal"],"Kumquat":["Vivid orange signature","High recall, playful, energetic"]};
+document.getElementById('colorCards').innerHTML=BRANDS.map(b=>`<div class="card shadow"><div style="font-weight:800;color:${COLOR[b]};font-size:12.5px">${SHORT[b]}</div><div class="swrow">${PAL[b].map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div><div style="font-size:11px;font-weight:700;margin-top:7px">${COLORM[b][0]}</div><div style="font-size:11px;color:var(--ink2)">${COLORM[b][1]}</div></div>`).join('');
+heat('colorTable',["Color metric"],[["Contrast",6,7,7,7,8],["Mood control",7,10,8,8,8],["Consistency",5,10,8,7,8],["Recognition",5,9,7,7,9],["Luxury feel",6,10,8,6,5],["Minimalism",7,10,7,6,5]]);
+
+/* ===== 04 TYPOGRAPHY ===== */
+descTable('typeTable',"Typography",[["Primary font (approx.)","Modern sans","Refined sans/serif mix","Clean sans","Rounded sans","Bold sans"],["Hierarchy","Adequate","Editorial, strong","Clear","Friendly","Clear, punchy"],["Readability","Good","Excellent","Good","Good","Good"],["Luxury","Mid","High","Mid-High","Low-Mid","Mid"],["Modern","Yes","Yes","Yes","Yes","Yes"],["Personality","Neutral","Quiet, refined","Cultured","Warm","Playful"],["Consistency","Medium","Very high","High","Medium-High","High"]]);
+
+/* ===== 05 PHOTOGRAPHY ===== */
+const PHOTOL={"RỀ CÀ PHÊ":"Bright product shots; appealing but mixed","MARU":"Still, shadowed, sculptural — art photography","Mandarin":"Styled, bright, drink-forward","Play":"Warm, candid, people & space","Kumquat":"Light, vivid, fruit-forward fun"};
+document.getElementById('photoLang').innerHTML=BRANDS.map(b=>`<div class="card"><div style="font-weight:800;color:${COLOR[b]};font-size:12.5px">${SHORT[b]}</div><div style="font-size:11.5px;color:var(--ink2);margin-top:3px">${PHOTOL[b]}</div></div>`).join('');
+heat('photoTable',["Photo attribute"],[["Lighting",6,10,8,7,8],["Composition",6,10,8,7,8],["Editing style",6,9,8,7,8],["Color temperature",7,8,8,8,8],["Negative space",6,10,7,6,6],["Texture / detail",6,9,8,7,7],["Consistency",5,10,8,7,8]]);
+
+/* ===== 06 INSTAGRAM ===== */
+const IGS={"RỀ CÀ PHÊ":[6,6,7,5,6,6],"MARU":[10,10,8,10,9,6],"Mandarin":[8,8,8,8,8,7],"Play":[7,6,7,7,7,9],"Kumquat":[8,6,8,8,8,7]};
+const IGSL=["Visual Quality","Luxury","Creativity","Consistency","Memorability","Community"];
+document.getElementById('igScore').innerHTML=BRANDS.map(b=>`<div class="card shadow" style="${b==='RỀ CÀ PHÊ'?'border:2px solid var(--brand)':''}"><div style="font-weight:800;color:${COLOR[b]};font-size:12.5px;margin-bottom:5px">${SHORT[b]}</div>${IGS[b].map((s,i)=>`<div style="font-size:10.5px;display:flex;justify-content:space-between;margin-top:4px"><span>${IGSL[i]}</span><b>${s}</b></div><div class="bar"><i style="width:${s*10}%;background:${COLOR[b]}"></i></div>`).join('')}</div>`).join('');
+descTable('igTable',"Feed attribute",[["Grid rhythm","Inconsistent","Disciplined","Consistent","Varied","Consistent"],["Color consistency","Medium","Very high","High","Medium","High"],["Photo consistency","Medium","Very high","High","Medium","High"],["Content balance","Drink-heavy","Product/art","Drinks/culture","People/events","Roasters/edu"],["Visual hierarchy","Medium","Strong","Strong","Medium","Strong"],["Overall brand feel","Trendy café","Gallery","Curated","Community","Playful"]]);
+
+/* ===== 07 REELS ===== */
+descTable('reelsTable',"Reels attribute",[["Editing style","Simple","Minimal, refined","Moderate","Casual","Dynamic"],["Camera movement","Basic","Controlled","Moderate","Handheld","Active"],["Transitions","Light","Subtle","Moderate","Light","Trendy"],["Sound design","Trend audio","Sparse/ambient","Trend/ambient","Trend audio","Trend audio"],["Coffee prep focus","Some","Selective","Yes","Yes","Yes"],["Education","Low","Low","Moderate","Low","Higher"],["Storytelling","Low","Implied","Moderate","Community","Discovery"],["Hook quality","Medium","High","Medium","Medium","Medium-High"],["Production quality","Medium","High","High","Medium","Medium-High"],["Visual identity in video","Medium","Very strong","Strong","Medium","Strong"]]);
+
+/* ===== 08 STORY HIGHLIGHTS ===== */
+descTable('hlTable',"Highlights",[["Naming","Basic","Curated, minimal","Curated","Active, varied","Curated"],["Cover design","Inconsistent","Branded set","Branded","Mixed","Branded"],["Organization","Loose","Tight","Tight","Active","Tight"],["Brand consistency","Medium","Very high","High","Medium","High"],["Most useful","Menu/drinks","Shop/about","Menu/culture","Events/community","Roasters/menu"],["Missing (RỀ gap)","Story · Espresso/Pour-Over · Robusta","—","—","—","—"]]);
+
+/* ===== 09 WEBSITE (visual only) ===== */
+heat('webTable',["Visual element"],[["Hero section",5,9,7,7,8],["Navigation",6,9,8,7,8],["Layout",5,9,8,7,8],["Whitespace",5,10,8,6,7],["Typography",5,9,7,7,8],["Color",6,9,8,7,8],["Buttons / components",5,8,7,7,8],["Cards / product display",4,8,7,6,8],["Brand / coffee story",4,9,7,7,7],["Menu presentation",6,8,8,7,7],["Animation / micro-interactions",4,8,6,6,7],["Visual hierarchy",5,9,8,7,8],["Luxury perception",5,9,7,6,6]]);
+
+/* ===== 10 STORE ===== */
+heat('storeTable',["Store element"],[["Architecture",7,10,8,9,7],["Furniture",7,9,8,8,7],["Materials",7,10,8,8,7],["Lighting",7,10,8,8,7],["Texture",7,9,8,8,7],["Counter / coffee bar",7,10,8,8,7],["Merch display",4,9,8,6,7],["Flow",7,9,8,8,7],["Brand experience",6,10,8,8,7],["Community feel",6,6,7,9,7],["Instagrammability",8,9,8,8,8]]);
+
+/* ===== 11 PACKAGING ===== */
+heat('packTable',["Packaging item"],[["Coffee bags",4,9,8,6,7],["Drink cups",6,8,7,7,7],["Takeaway",5,8,7,7,7],["Merchandise",3,9,7,5,7],["Stickers / labels",4,8,7,6,7],["Typography on pack",5,9,8,6,7],["Minimalism",6,10,8,6,6],["Shelf presence",4,9,8,6,7],["Premium feeling",4,9,8,6,6]]);
+
+/* ===== 12 PERSONALITY ===== */
+const PERS={"RỀ CÀ PHÊ":["Warm","Cultural","Authentic","Modern","Craft-driven","Minimal","Quietly-proud"],"MARU":["Minimal","Premium","Sophisticated","Artistic","Disciplined","Calm","Timeless"],"Mandarin":["Cultural","Curated","Modern","Artistic","Refined","Quirky"],"Play":["Warm","Community","Approachable","Playful","Craft-driven","Welcoming"],"Kumquat":["Playful","Bright","Fun","Approachable","Creative","Bold"]};
+document.getElementById('persCards').innerHTML=BRANDS.map(b=>`<div class="card shadow" style="${b==='RỀ CÀ PHÊ'?'border:2px solid var(--brand)':''}"><div style="font-weight:800;color:${COLOR[b]};font-size:13px;margin-bottom:8px">${b}</div>${PERS[b].map(p=>`<span class="adj">${p}</span>`).join('')}</div>`).join('');
+
+/* ===== 13 BRAND DNA ===== */
+const DNA={
+ "RỀ CÀ PHÊ":["Mission: Elevate Vietnamese coffee culture to a modern specialty standard.","Vision (inferred): Vietnamese coffee respected like the world's great traditions.","Core Values: Heritage · craft · hospitality · curiosity.","Audience: Little Saigon diaspora + young OC third-wave explorers.","Archetype: Sage + Explorer (with Creator energy).","Voice: Warm, proud, knowledgeable — currently under-developed.","Promise: Heritage you can taste, craft you can trust.","Positioning: Modern Vietnamese specialty coffee (authority, unclaimed).","USP: Vietnamese Fine Robusta, expressed as world-class espresso & pour-over."],
+ "MARU":["Mission (inferred): Everyday quality, elevated through restraint.","Vision (inferred): Respect tradition; reimagine it.","Core Values: Quality · simplicity · process · craft.","Audience: Design-literate premium coffee consumers.","Archetype: Sage / Creator.","Voice: Quiet, confident, sparse.","Promise: The ritual of good coffee, perfected.","Positioning: Korean-American minimalist specialty — the gold standard.","USP: Iconic minimalism + cream-top signature."],
+ "Mandarin":["Mission: Spotlight high-quality Chinese specialty coffee.","Vision (inferred): Modern Asian coffee culture.","Core Values: Culture · curation · calm · quality.","Audience: Curious, culturally-open specialty drinkers.","Archetype: Explorer / Sage.","Voice: Calm, cultured, playful.","Promise: Discover coffee through a Chinese cultural lens.","Positioning: Modern Chinese specialty, multi-roaster.","USP: Culturally-cued signature drinks."],
+ "Play":["Mission (inferred): Community + great coffee & service.","Vision: Not publicly stated.","Core Values: Community · hospitality · skill · fun.","Audience: Local community + curious coffee lovers.","Archetype: Everyman / Caregiver.","Voice: Friendly, warm, approachable.","Promise: World-class coffee, served like a neighbor.","Positioning: Community-first multi-roaster.","USP: Landmark space + community + curation."],
+ "Kumquat":["Mission: Curated specialty coffee for everyone.","Vision: Not publicly stated.","Core Values: Discovery · accessibility · fun · quality.","Audience: Broad discovery-seekers, unintimidated.","Archetype: Explorer / Jester.","Voice: Playful, educational, bright.","Promise: The world's best roasters, made joyful.","Positioning: Curation + experimentation, accessible.","USP: Rotating roasters + ownable fruit brand."]
+};
+const dnaSw=document.getElementById('dnaSwitch');
+BRANDS.forEach((b,i)=>{const x=document.createElement('button');x.className='cbtn'+(i?'':' active');x.textContent=b;x.onclick=()=>{dnaSw.querySelectorAll('.cbtn').forEach(y=>y.classList.remove('active'));x.classList.add('active');renderDNA(b);};dnaSw.appendChild(x);});
+function renderDNA(b){document.getElementById('dnaCards').innerHTML=DNA[b].map(d=>{const i=d.indexOf(':');const lbl=d.slice(0,i),v=d.slice(i+1);return `<div class="card icard"><div class="lbl">${lbl}</div><div class="v ${/inferred|Not publicly/.test(v)?'na':''}">${v}</div></div>`;}).join('');}
+renderDNA("RỀ CÀ PHÊ");
+
+/* ===== 14 MATRICES ===== */
+const MX={"RỀ CÀ PHÊ":{mod:60,lux:58,cof:55,exp:58,glob:22,exper:60},"MARU":{mod:82,lux:92,cof:80,exp:14,glob:70,exper:45},"Mandarin":{mod:75,lux:74,cof:68,exp:46,glob:52,exper:62},"Play":{mod:68,lux:52,cof:30,exp:58,glob:58,exper:48},"Kumquat":{mod:78,lux:48,cof:58,exp:80,glob:72,exper:72}};
+function plotMX(id,xk,yk,L){const p=document.getElementById(id);p.innerHTML=`<div class="axl l">${L[2]}</div><div class="axl r">${L[3]}</div><div class="axl tp">${L[1]}</div><div class="axl bt">${L[0]}</div>`;BRANDS.forEach(b=>{const d=document.createElement('div');d.className='dot'+(b==='RỀ CÀ PHÊ'?' me':'');d.style.left=MX[b][xk]+'%';d.style.bottom=MX[b][yk]+'%';d.innerHTML=`<div class="pt" style="background:${COLOR[b]}"></div><div class="nm">${SHORT[b]}</div>`;p.appendChild(d);});}
+function lazyMX(){plotMX('mxA','mod','lux',["Traditional","Modern","Accessible","Luxury"]);plotMX('mxB','cof','exp',["Community","Coffee-first","Minimal","Expressive"]);plotMX('mxC','glob','exper',["Local","Global","Classic","Experimental"]);}
+
+/* ===== 15 SCORE DASHBOARD ===== */
+const CATS=["Brand Identity","Logo","Typography","Color","Photography","Instagram","Website","Store Design","Packaging","Coffee Credibility","Storytelling","Community","Luxury","Originality","Consistency","Merchandise","Innovation"];
+const SC={"RỀ CÀ PHÊ":[6,6,5,6,6,6,5,7,4,7,5,6,6,8,5,3,8],"MARU":[10,9,9,9,10,9,9,10,9,9,9,6,10,8,10,9,8],"Mandarin":[8,8,8,8,8,8,7,8,7,8,8,7,8,8,8,7,8],"Play":[8,7,7,7,7,7,7,9,6,8,7,9,6,6,7,5,6],"Kumquat":[8,8,8,8,8,8,8,7,7,8,7,7,6,8,8,7,8]};
+const OVR={};BRANDS.forEach(b=>OVR[b]=avg(SC[b]));
+let st='<tr><th>Category</th>'+BRANDS.map(b=>`<th style="text-align:center">${SHORT[b]}</th>`).join('')+'<th style="text-align:center">Leader</th></tr>';
+CATS.forEach((c,i)=>{const row=BRANDS.map(b=>SC[b][i]);const lead=BRANDS[row.indexOf(Math.max(...row))];st+=`<tr><td class="b">${c}</td>`+row.map(v=>`<td style="padding:4px 6px"><div class="hm" style="background:${scolor(v)}">${v}</div></td>`).join('')+`<td style="text-align:center;font-weight:700;color:${COLOR[lead]}">${SHORT[lead]}</td></tr>`;});
+st+='<tr><td class="b">★ OVERALL BRAND</td>'+BRANDS.map(b=>`<td style="text-align:center;font-weight:800;background:${scolor(OVR[b])};color:#fff">${OVR[b].toFixed(1)}</td>`).join('')+'<td></td></tr>';
+document.getElementById('scoreTable').innerHTML=st;
+
+/* ===== 16 LESSONS ===== */
+const LESSON={
+ "MARU":["💡 Restraint signals luxury.",["Negative space + monochrome reads premium instantly","A single signature drink (cream-top) became the icon","One disciplined system across every touchpoint = recognition"]],
+ "Mandarin":["💡 Cultural specificity is a brand engine.",["Chinese flavor lexicon makes the menu unforgettable","Culture expressed with refinement, never kitsch","Curated retail shelves extend the brand world"]],
+ "Play":["💡 Community is designed, not declared.",["The landmark ex-bank space IS the brand experience","Warm service + people-forward content build belonging","Place-making turns a café into a 'third place'"]],
+ "Kumquat":["💡 An ownable mark + consistent world = instant recall.",["The kumquat icon works without the wordmark","One vivid signature color carries the whole brand","Playful consistency makes specialty feel inclusive"]]
+};
+document.getElementById('lessonCards').innerHTML=["MARU","Mandarin","Play","Kumquat"].map(b=>`<div class="card pad shadow lesson"><div style="font-weight:800;color:${COLOR[b]};font-size:13px">${b}</div><div style="font-weight:700;margin:5px 0 7px;font-size:13.5px">${LESSON[b][0]}</div><ul style="margin-left:16px;font-size:12px;line-height:1.6">${LESSON[b][1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* ===== 17 STRATEGY RECOMMENDATIONS ===== */
+const REC={
+ "High Impact · Low Effort":[
+  {n:1,t:"Retire “Vietnamese coffee shop.” Install the category line.",pr:"Critical",im:9,df:2,tl:"2–3 weeks",
+   insp:"Nike (sells belief, not shoes); Aesop (never “a soap store”).",
+   obs:"Across site, bio, Google and menu, RỀ reads as a nice modern café. The defining sentence is missing.",
+   gap:"No single repeated sentence tells the world what RỀ is. Ambiguity caps premium and stops the brand compounding.",
+   think:"A brand becomes a category reference only when one sentence is repeated until reflexive. “The global standard for Vietnamese specialty coffee” is the flag; every surface plants it.",
+   out:"Within weeks perception shifts from café → authority. This line is the spine every other move hangs on.",
+   impl:["Lock 1 positioning line + 3-line manifesto + 5 approved descriptors","Deploy verbatim: site header, IG bio, Google, email, staff script","Ban the phrase “coffee shop” internally"],
+   met:["100% message consistency across owned channels","Rising unprompted use of “Vietnamese specialty” in reviews/press"],
+   moat:"Authenticity. Only RỀ can credibly define Vietnamese specialty from inside the culture — a competitor saying it sounds borrowed."},
+  {n:2,t:"One Photographic Doctrine — a law, not a tip.",pr:"High",im:8,df:3,tl:"3–4 weeks",
+   insp:"Aesop & Apple — one light, one discipline, infinite subjects.",
+   obs:"Imagery is attractive but inconsistent; it reads as a feed, not a world.",
+   gap:"No fixed art direction means every post resets brand memory. Consistency — not novelty — is what reads as luxury.",
+   think:"A single ownable recipe — warm low light, deep shadow, the espresso pull and the pour-over ribbon, the hand, crema, steam, texture, generous negative space — turns scattered posts into one language.",
+   out:"Immediate lift in perceived premium and recall; the feed starts to feel like a publication.",
+   impl:["Write a 1-page doctrine: light, palette, distance, what is never shown","Build one edit preset; shoot a 60-image starter library","Every future image must pass the doctrine"],
+   met:["A stranger IDs a RỀ image with the logo cropped","Internal visual-consistency ≥ 9/10"],
+   moat:"It encodes RỀ's specific subjects — Fine Robusta, the espresso pull, the pour-over, hands — into a look; copying it means copying RỀ's craft."},
+  {n:3,t:"The Editorial Voice — every post teaches one true thing.",pr:"High",im:8,df:2,tl:"2–4 weeks",
+   insp:"Blue Bottle's quiet expertise; Monocle's editorial confidence.",
+   obs:"Captions are friendly but say little; the brand sounds like a café, not a reference.",
+   gap:"RỀ holds rare knowledge (Fine Robusta, espresso &amp; pour-over craft, origin) and gives it away nowhere. Authority is built by teaching.",
+   think:"Adopt a rule: every post earns its place by teaching one true thing about Vietnamese specialty coffee. Knowledge, repeated, becomes authority; authority becomes the category.",
+   out:"The audience starts to learn from RỀ — the precondition for being trusted as “the standard.”",
+   impl:["Define voice: knowledgeable, calm, never folkloric","Caption template: one insight + one human line","Run a “Robusta, reconsidered” thread; Vietnamese words as texture, always translated"],
+   met:["Saves/shares per post up","Comments shift from “cute” to questions","Press quoting RỀ as a source"],
+   moat:"The voice rests on genuine expertise and cultural fluency a generic café cannot fake."},
+  {n:4,t:"Instagram as a designed front page + a Field Guide.",pr:"Medium-High",im:7,df:3,tl:"3–4 weeks",
+   insp:"Apple's grid discipline; museum wayfinding.",
+   obs:"The grid lacks rhythm; Highlights are unstructured with no branded covers; Story, Espresso/Pour-Over and Robusta are missing.",
+   gap:"The most-visited brand surface has no information architecture. A new visitor can't grasp RỀ in 5 seconds.",
+   think:"Treat the profile as a designed front page: a 3-tile rhythm (craft / product / culture) and a Field-Guide Highlight set — Origin · Fine Robusta · Espresso &amp; Pour-Over · Menu · People — turn browsing into understanding.",
+   out:"First impression jumps from “nice café” to “serious house”; the profile does the positioning automatically.",
+   impl:["Define a repeating grid pattern","Design one branded Highlight cover set","Build five evergreen Highlights as mini-essays; pin three positioning posts"],
+   met:["Profile → follow/save conversion up","Highlight completion rate","Qualitative “I get it” in DMs/reviews"],
+   moat:"The architecture is built around RỀ's proprietary story (Fine Robusta + espresso/pour-over craft + origin) — it only makes sense for this brand."}
+ ],
+ "High Impact · High Effort":[
+  {n:5,t:"The Signature Beverage Craft — authentic flavors, thoughtfully reimagined.",pr:"Critical",im:9,df:6,tl:"3–5 months, then seasonal",
+   insp:"A tasting-menu kitchen; Aesop's formulations; Blue Bottle's drink precision.",
+   obs:"RỀ's signature drinks (black sesame, yuzu matcha, marble latte) already earn word-of-mouth — but the craft behind them is invisible and the menu reads like a café list, not a point of view.",
+   gap:"Authentic Vietnamese flavors and quality Fine Robusta are the brand's truth, yet no coherent program celebrates them or shows the craftsmanship that goes into every cup.",
+   think:"Build a signature beverage program that celebrates authentic flavors and quality coffee, reimagined through thoughtfully crafted drinks — real ingredients, house-made components, precise espresso & pour-over method. Then make the craftsmanship visible: the technique, the sourcing, the why. Craft people can see is craft people pay for and remember.",
+   out:"The menu becomes the brand's most persuasive argument — proof RỀ doesn't just serve coffee, it composes it. The drinks become reasons to travel for.",
+   impl:["Codify a signature line: each drink = one authentic flavor + quality Fine Robusta + a crafted twist","Replace syrups with house-made components; document each recipe and its origin","Stage the craft front-of-house and on film — the build, the pour, the extraction","Rotate seasonal editions around authentic Vietnamese ingredients"],
+   met:["Signature-drink mix as % of orders","Named-drink word-of-mouth & UGC","Willingness-to-pay vs. category; press on the menu"],
+   moat:"The drinks fuse authentic Vietnamese flavors with RỀ's own recipes, sourcing and method — a competitor can copy a name, never the formulation or the story behind it."},
+  {n:6,t:"A Packaging Language built for the global specialty shelf.",pr:"Critical",im:9,df:7,tl:"3–5 months",
+   insp:"Aesop's amber bottle; how a wine label signals terroir.",
+   obs:"Packaging is RỀ's weakest visual asset (≈4/10). It doesn't yet carry the brand home or compete beside MARU or Proud Mary.",
+   gap:"No system that turns a bag of beans into an object of desire and a story about Fine Robusta and origin.",
+   think:"Packaging is the brand's most-travelled ambassador and a primary equity surface. Design a modular system — premium tactile materials, the root mark, an origin/Robusta narrative, restrained type — engineered for retail, gifting and export from day one.",
+   out:"A bag people photograph, keep and gift; instant premium perception; a physical asset that sells the category, not just the coffee.",
+   impl:["Modular label system across SKUs","A flagship Fine Robusta tier with distinct treatment","Sustainable, tactile materials; unboxing as ritual"],
+   met:["Retail/wholesale acceptance","Gifting & repeat bean sales up","Packaging featured in design/press"],
+   moat:"The Fine Robusta origin story is RỀ's to tell first; the system encodes a narrative competitors don't own."},
+  {n:7,t:"The Website as an Editorial Platform (off Square).",pr:"High",im:8,df:7,tl:"3–4 months",
+   insp:"Kinfolk/Cereal editorial; Apple product pages as storytelling.",
+   obs:"The current site is a functional Square template; brand story and coffee philosophy are largely absent and the visual language is generic.",
+   gap:"The brand's home reads like a menu, not a manifesto. There's no room for the story that earns premium.",
+   think:"Rebuild as an editorial brand platform — full-bleed imagery, generous whitespace, the philosophy, the Robusta argument, a journal. It should feel like reading a quietly confident publication, not browsing a café.",
+   out:"A digital flagship that converts curiosity into belief and anchors the global perception of the brand.",
+   impl:["Migrate to a design-flexible platform","Commission editorial design","Build Story / Philosophy / Journal / Shop; integrate the photo doctrine + identity"],
+   met:["Time-on-site & story-page reads","Bean e-commerce conversion","Design recognition"],
+   moat:"It's the public home of RỀ's authored Fine Robusta point of view — substance, not just layout."},
+  {n:8,t:"The Fine Robusta Film & Editorial Series.",pr:"High",im:8,df:6,tl:"4–6 months, then ongoing",
+   insp:"Nike's belief-led films; Chef's Table's reverence for craft.",
+   obs:"The world still dismisses Robusta; no brand has cinematically reframed it. RỀ has the authentic standing to.",
+   gap:"RỀ's most powerful argument — that Vietnamese Fine Robusta is world-class — exists only as a menu fact.",
+   think:"Produce a small body of beautifully made films/essays that argue the case: origin, farmers, cup, craft. This is the content that earns press, respect, and the right to be called “the standard.”",
+   out:"RỀ becomes the voice of a category reappraisal — the brand that changed the conversation. Exactly the stated vision.",
+   impl:["One flagship 3–5 min film","An origin photo-essay; a short series","Seed to coffee + design media; screen in-store"],
+   met:["Earned press / festival pickups","Citations in “Robusta reconsidered” coverage","Qualitative perception shift"],
+   moat:"It requires real origin relationships and cultural authority — a competitor's version would look opportunistic."}
+ ],
+ "Long-Term Brand Assets":[
+  {n:9,t:"The RỀ Fine Robusta Standard — own the definition.",pr:"Critical",im:10,df:9,tl:"12–36 months, compounding",
+   insp:"How the SCA owns “specialty”; how Michelin owns dining authority.",
+   obs:"There is no widely-known quality standard or reference for Vietnamese Fine Robusta. The category is undefined — and undefined categories are claimable.",
+   gap:"RỀ champions Fine Robusta but doesn't yet author what “great” means. Whoever defines the standard owns the category.",
+   think:"Publish and steward a RỀ standard/index for Vietnamese Fine Robusta — tasting language, grading, origin documentation. Become the reference others cite. The single highest-equity asset available to the brand.",
+   out:"“Vietnamese specialty coffee → RỀ” becomes structurally true, because RỀ literally defines the terms. Authority compounds yearly.",
+   impl:["Partner with growers and coffee scientists","Publish an open standard + annual report","Host cuppings that use it; teach/license it"],
+   met:["External adoption/citation of the standard","Media & academic references","Producer participation"],
+   moat:"Standards accrue authority by being first and trusted; a latecomer's standard is just marketing."},
+  {n:10,t:"The Tasting Ritual — a signature espresso & pour-over experience.",pr:"High",im:9,df:7,tl:"6–18 months, then permanent",
+   insp:"The omakase counter; a wine flight; Aesop's hand-wash ritual; the theatre of a world-class espresso bar.",
+   obs:"RỀ pours both espresso and pour-over, but hasn't designed a signature experience that lets guests taste and appreciate them side by side.",
+   gap:"There's no signature, ownable ritual that showcases RỀ's espresso and pour-over craft — that turns a coffee order into an event worth crossing town for.",
+   think:"Codify a signature tasting ritual — the same coffee presented side by side as espresso and as pour-over, guided, with language and choreography — and design the bar as its stage. Ritual creates memory, meaning, and a premium reason to visit that price alone can't.",
+   out:"A branded experience synonymous with RỀ — the place that taught people to taste espresso and pour-over side by side — repeatable across every future location; a compounding experiential asset.",
+   impl:["Design a tasting flight: one coffee, served as espresso and as pour-over, side by side","Write the service script + custom serviceware; train staff to guide the tasting","Build the espresso & pour-over bar as the architectural centerpiece","Frame it as the way to experience RỀ"],
+   met:["Tasting-ritual recall in reviews","Willingness-to-pay for the flight / experience","Replication fidelity across locations"],
+   moat:"It fuses RỀ's specific coffee selection with an authored espresso & pour-over choreography — copying it reads as imitating RỀ."},
+  {n:11,t:"Guest Roaster Collaborations — partner with the world's best.",pr:"High",im:8,df:6,tl:"Ongoing, quarterly",
+   insp:"How respected multi-roaster cafés earn credibility; fashion's designer collaborations.",
+   obs:"RỀ is loved locally for its own drinks, but isn't yet in dialogue with the global specialty coffee community that confers credibility.",
+   gap:"No structured program that brings world-class roasters into RỀ — and, crucially, that introduces RỀ's Fine Robusta to the people who define “specialty.”",
+   think:"Run a rotating collaboration program: invite respected US and international roasters to guest at RỀ, and co-create a limited Fine Robusta release with each. It's two-way — their credibility rubs onto RỀ, and RỀ's Fine Robusta earns respect from the gatekeepers of the category.",
+   out:"RỀ moves from a local café to a respected node in the global specialty network — the fastest credible path to industry authority.",
+   impl:["Quarterly guest-roaster residencies / featured bars","A co-roasted, co-branded limited Fine Robusta edition each time","Cross-promote to each roaster's audience; film and document the collab","Build toward partners enthusiasts recognize"],
+   met:["Caliber of roaster partners secured","Reach & new audience from co-promotion","Trade-press coverage; repeat collaborations"],
+   moat:"Built on real relationships + RỀ's unique Fine Robusta offer — roasters collaborate because RỀ brings something they can't get anywhere else."},
+  {n:12,t:"The RỀ Cup — home of the Orange County coffee community.",pr:"Medium-High",im:8,df:7,tl:"12–36 months, building to annual flagship",
+   insp:"World of Coffee (San Diego); SCA throwdowns; the energy of a great coffee festival.",
+   obs:"Orange County has a real, growing specialty scene but no central place it gathers; enthusiasts, baristas and roasters travel to LA and San Diego for the events that build the community.",
+   gap:"RỀ has no owned event that convenes OC's coffee community — and no brand has yet stepped up to host the whole scene at home.",
+   think:"Host events that gather ALL of Orange County's coffee lovers — every enthusiast, barista, roaster and café, not only Vietnamese-coffee fans. Cuppings, latte-art throwdowns, tastings and brewer talks, building to an annual flagship “RỀ Cup” that brings World-of-Coffee energy to OC. Be the generous host of the entire scene; Fine Robusta is simply what makes the host distinctive. Whoever builds the room owns the community's gravity.",
+   out:"RỀ becomes the community HQ for Orange County coffee — broad, inclusive reach across the whole scene, while quietly owning the Vietnamese specialty distinction as its host.",
+   impl:["Host regular pop-up gatherings where enthusiasts come to share and swap beans","A 'bring-a-bag' share table — guests brew and compare each other's finds","Rotating pop-up format: a different theme, roaster or home-roaster guest each time","Keep it low-barrier and social — the easiest place in OC to share what you're drinking"],
+   met:["Attendance, repeat & waitlists","Cross-community participation (cafés, roasters, baristas) from across OC","Press & partner involvement; the scene plans around it"],
+   moat:"First-mover community gravity — the brand that builds and hosts the room becomes OC's default gathering place; latecomers can only attend."}
+ ]
+};
+const PCOLOR={Critical:"#d8593f",High:"#c2882f","Medium-High":"#5E8C6A"};
+const recSw=document.getElementById('recSwitch');
+Object.keys(REC).forEach((k,i)=>{const b=document.createElement('button');b.className='cbtn'+(i?'':' active');b.textContent=k+" ("+REC[k].length+")";b.onclick=()=>{recSw.querySelectorAll('.cbtn').forEach(y=>y.classList.remove('active'));b.classList.add('active');renderRec(k);};recSw.appendChild(b);});
+function renderRec(k){document.getElementById('recList').innerHTML=REC[k].map((r,idx)=>`
+  <div class="rcard${idx===0?' open':''}">
+    <div class="rhead" onclick="this.parentElement.classList.toggle('open')">
+      <div class="rk">${r.n}</div><div class="rt">${r.t}</div><div class="arr">▶</div></div>
+    <div class="rmeta">
+      <span class="m" style="background:${PCOLOR[r.pr]||'#efe9df'};color:#fff">Priority: ${r.pr}</span>
+      <span class="m">Impact <b>${r.im}/10</b></span><span class="m">Difficulty <b>${r.df}/10</b></span>
+      <span class="m">⏱ ${r.tl}</span></div>
+    <div class="rbody">
+      <div class="fld"><div class="l">Inspired by</div><div class="v">${r.insp}</div></div>
+      <div class="fld"><div class="l">Observation</div><div class="v">${r.obs}</div></div>
+      <div class="fld"><div class="l">Current gap</div><div class="v">${r.gap}</div></div>
+      <div class="fld"><div class="l">Strategic thinking</div><div class="v">${r.think}</div></div>
+      <div class="fld"><div class="l">Expected brand outcome</div><div class="v">${r.out}</div></div>
+      <div class="fld"><div class="l">Implementation ideas</div><ul>${r.impl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="fld"><div class="l">Success metrics</div><ul>${r.met.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="moatbox"><div class="l">Why competitors can't easily copy this</div>${r.moat}</div>
+    </div>
+  </div>`).join('');}
+renderRec("High Impact · Low Effort");
+
+/* ===== LAZY CHARTS ===== */
+const done={};
+function lazy(id){if(done[id])return;done[id]=1;
+ if(id==='matrix')lazyMX();
+ if(id==='scores')new Chart(document.getElementById('radar'),{type:'radar',data:{labels:["Logo","Color","Type","Photography","Instagram","Website","Store","Packaging","Consistency","Luxury"],datasets:BRANDS.map(b=>{const idx=[1,3,2,4,5,6,7,8,14,12];return{label:b,data:idx.map(i=>SC[b][i]),borderColor:COLOR[b],backgroundColor:COLOR[b]+'22',borderWidth:b==='RỀ CÀ PHÊ'?3:1.5,pointRadius:b==='RỀ CÀ PHÊ'?3:1.5};})},options:{plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:11}}},scales:{r:{min:0,max:10,ticks:{display:false},pointLabels:{font:{size:10,weight:'600'}},grid:{color:'#e6e2d8'}}}}});
+}
+</script>
+</body>
+</html>
